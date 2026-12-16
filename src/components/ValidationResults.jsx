@@ -1,51 +1,8 @@
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useMemo, useRef } from "react"
 import PropTypes from "prop-types"
 import { Grid, Alert, Table } from "@trussworks/react-uswds"
 import { getFileExtension } from "../utils"
-
-const createDownloadableResult = (
-  filename,
-  schemaVersion,
-  startTime,
-  endTime,
-  locationHeader,
-  errors,
-  alerts
-) => {
-  const contents = [
-    `Validating file: ${filename}`,
-    `Using data dictionary version ${schemaVersion}`,
-    `Validator run started at ${startTime}`,
-    `Validator run completed at ${endTime}`,
-  ]
-  if (errors.length === 0) {
-    contents.push("No errors found")
-  } else {
-    contents.push(
-      `${locationHeader},Error description`,
-      ...errors.map(
-        ({ path, message }) => `"${path}","${message.replace(/"/gi, "")}"`
-      )
-    )
-  }
-  if (alerts.length === 0) {
-    contents.push("No alerts found")
-  } else {
-    contents.push(
-      `${locationHeader},Alert description`,
-      ...alerts.map(
-        ({ path, message }) => `"${path}","${message.replace(/"/gi, "")}"`
-      )
-    )
-  }
-  return contents.join("\n")
-}
-
-const getResultDownloadName = (filename) => {
-  // trim off the extension and append .csv
-  const shortName = filename.slice(0, filename.lastIndexOf("."))
-  return `cms-hpt-validator-results-${shortName}.csv`
-}
+import { buildFindingsReport, getReportFileName } from "../findings-report"
 
 const getDataDictionaryUrl = (filename, schemaVersion) => {
   const extension = getFileExtension(filename)
@@ -93,24 +50,31 @@ const ValidationResults = ({
 }) => {
   const resultsHeaderRef = useRef(null)
 
-  const blob = new Blob(
-    [
-      createDownloadableResult(
-        filename,
-        schemaVersion,
-        startTimestamp,
-        endTimestamp,
-        locationHeader,
-        errors || [],
-        alerts || []
-      ),
-    ],
-    {
-      type: "text/csv;charset=utf-8",
-    }
-  )
-  const downloadUrl = window.URL.createObjectURL(blob)
-  const downloadName = getResultDownloadName(filename)
+  const downloadUrl = useMemo(() => {
+    const report = buildFindingsReport({
+      filename,
+      schemaLabel,
+      schemaVersion,
+      startTimestamp,
+      endTimestamp,
+      errors,
+      alerts,
+      maxErrors,
+    })
+    return window.URL.createObjectURL(
+      new Blob([report], { type: "text/csv;charset=utf-8" })
+    )
+  }, [
+    filename,
+    schemaLabel,
+    schemaVersion,
+    startTimestamp,
+    endTimestamp,
+    errors,
+    alerts,
+    maxErrors,
+  ])
+  const downloadName = getReportFileName(filename)
   const dataDictionaryUrl = getDataDictionaryUrl(filename, schemaVersion)
 
   const atMaxErrors = (errors || []).length >= maxErrors
