@@ -12,6 +12,7 @@ import ValidationResults from "../components/ValidationResults"
 import { validateCsv, validateJson } from "@cmsgov/hpt-validator"
 import Layout from "../layouts"
 import { getFileExtension } from "../utils"
+import { checkFilename } from "../filename-check"
 
 const MAX_ERRORS = 250
 const STORAGE_PATH = "cms-hpt-validation-results"
@@ -87,6 +88,7 @@ const OnlineValidator = () => {
       alerts: [],
       startTimestamp: "",
       endTimestamp: "",
+      filenameCheck: null,
     }
   )
 
@@ -116,6 +118,7 @@ const OnlineValidator = () => {
           errors: errors.filter(({ warning }) => !warning),
           warnings: errors.filter(({ warning }) => warning),
           alerts,
+          filenameCheck: checkFilename(file.name),
           loading: false,
           didMount: true,
           startTimestamp,
@@ -377,6 +380,7 @@ const OnlineValidator = () => {
           endTimestamp={state.endTimestamp}
           schemaLabel={state.schemaLabel}
           schemaDateLabel={state.schemaDateLabel}
+          filenameCheck={state.filenameCheck}
         />
       </section>
     </Layout>

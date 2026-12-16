@@ -10,10 +10,12 @@ const createDownloadableResult = (
   endTime,
   locationHeader,
   errors,
-  alerts
+  alerts,
+  filenameCheck
 ) => {
   const contents = [
     `Validating file: ${filename}`,
+    ...(filenameCheck ? [`File name check: ${filenameCheck.message}`] : []),
     `Using data dictionary version ${schemaVersion}`,
     `Validator run started at ${startTime}`,
     `Validator run completed at ${endTime}`,
@@ -90,6 +92,7 @@ const ValidationResults = ({
   endTimestamp,
   schemaLabel,
   schemaDateLabel,
+  filenameCheck,
 }) => {
   const resultsHeaderRef = useRef(null)
 
@@ -102,7 +105,8 @@ const ValidationResults = ({
         endTimestamp,
         locationHeader,
         errors || [],
-        alerts || []
+        alerts || [],
+        filenameCheck
       ),
     ],
     {
@@ -169,6 +173,33 @@ const ValidationResults = ({
                   Download results as spreadsheet
                 </a>
               }
+              {filenameCheck && (
+                <>
+                  <h3>File name</h3>
+                  <Alert
+                    type={filenameCheck.valid ? "success" : "warning"}
+                    data-testid="filename-check"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
+                    <span>{filenameCheck.message}</span>
+                    {!filenameCheck.valid && (
+                      <>
+                        {" "}
+                        <span>
+                          Use the{" "}
+                          <a
+                            href={`${import.meta.env.BASE_URL}filename-wizard/`}
+                          >
+                            File Name Wizard
+                          </a>{" "}
+                          to build a compliant name (45 CFR 180.50(d)(5)).
+                        </span>
+                      </>
+                    )}
+                  </Alert>
+                </>
+              )}
               <h3>Errors</h3>
               <Alert
                 type={valid ? `success` : `error`}
@@ -344,6 +375,10 @@ ValidationResults.propTypes = {
   readError: PropTypes.bool,
   didMount: PropTypes.bool,
   timestamp: PropTypes.string,
+  filenameCheck: PropTypes.shape({
+    valid: PropTypes.bool,
+    message: PropTypes.string,
+  }),
 }
 
 export default ValidationResults
