@@ -11,7 +11,11 @@ import { FileInput } from "../components/FileInput"
 import ValidationResults from "../components/ValidationResults"
 import { validateCsv, validateJson } from "@cmsgov/hpt-validator"
 import Layout from "../layouts"
-import { getFileExtension } from "../utils"
+import {
+  CURRENT_SCHEMA_VERSION,
+  getFileExtension,
+  readDeclaredJsonVersion,
+} from "../utils"
 
 const MAX_ERRORS = 250
 const STORAGE_PATH = "cms-hpt-validation-results"
@@ -85,6 +89,7 @@ const OnlineValidator = () => {
       errors: [],
       warnings: [],
       alerts: [],
+      declaredVersion: null,
       startTimestamp: "",
       endTimestamp: "",
     }
@@ -101,21 +106,28 @@ const OnlineValidator = () => {
       schemaDateLabel:
         SCHEMA_VERSIONS.find((sv) => sv.value === state.schemaVersion)
           ?.effectiveDateLabel ?? "",
+      declaredVersion: null,
     }
     setState({ ...state, ...initialState, readError: false, loading: true })
     const fileExt = getFileExtension(file.name)
     if (["csv", "json"].includes(fileExt)) {
       try {
         const startTimestamp = new Date().toString()
-        const { valid, errors, alerts } = await (fileExt === "csv"
-          ? validateCsv(file, state.schemaVersion, { maxErrors: MAX_ERRORS })
-          : validateJson(file, state.schemaVersion, { maxErrors: MAX_ERRORS }))
+        const [{ valid, errors, alerts }, declaredVersion] = await Promise.all([
+          fileExt === "csv"
+            ? validateCsv(file, state.schemaVersion, { maxErrors: MAX_ERRORS })
+            : validateJson(file, state.schemaVersion, {
+                maxErrors: MAX_ERRORS,
+              }),
+          fileExt === "json" ? readDeclaredJsonVersion(file) : null,
+        ])
         const stateObj = {
           ...initialState,
           valid,
           errors: errors.filter(({ warning }) => !warning),
           warnings: errors.filter(({ warning }) => warning),
           alerts,
+          declaredVersion,
           loading: false,
           didMount: true,
           startTimestamp,
@@ -167,37 +179,37 @@ const OnlineValidator = () => {
                   <p className="font-sans-md text-bold margin-top-2 margin-bottom-1">
                     Current Requirements
                   </p>
-                  {SCHEMA_VERSIONS.filter((sv) => sv.value === "v3.0").map(
-                    (sv) => (
-                      <Radio
-                        key={sv.value}
-                        id={`schema-version-${sv.value}`}
-                        name="schema-version"
-                        label={sv.label}
-                        value={sv.value}
-                        defaultChecked={state.schemaVersion === sv.value}
-                        effectiveDate={sv.effectiveDateLabel}
-                      />
-                    )
-                  )}
+                  {SCHEMA_VERSIONS.filter(
+                    (sv) => sv.value === CURRENT_SCHEMA_VERSION
+                  ).map((sv) => (
+                    <Radio
+                      key={sv.value}
+                      id={`schema-version-${sv.value}`}
+                      name="schema-version"
+                      label={sv.label}
+                      value={sv.value}
+                      defaultChecked={state.schemaVersion === sv.value}
+                      effectiveDate={sv.effectiveDateLabel}
+                    />
+                  ))}
 
                   {/* Group 2: Past Requirements */}
                   <p className="font-sans-md text-bold margin-top-3 margin-bottom-1">
                     Past Requirements
                   </p>
-                  {SCHEMA_VERSIONS.filter((sv) => sv.value !== "v3.0").map(
-                    (sv) => (
-                      <Radio
-                        key={sv.value}
-                        id={`schema-version-${sv.value}`}
-                        name="schema-version"
-                        label={sv.label}
-                        value={sv.value}
-                        defaultChecked={state.schemaVersion === sv.value}
-                        effectiveDate={sv.effectiveDateLabel}
-                      />
-                    )
-                  )}
+                  {SCHEMA_VERSIONS.filter(
+                    (sv) => sv.value !== CURRENT_SCHEMA_VERSION
+                  ).map((sv) => (
+                    <Radio
+                      key={sv.value}
+                      id={`schema-version-${sv.value}`}
+                      name="schema-version"
+                      label={sv.label}
+                      value={sv.value}
+                      defaultChecked={state.schemaVersion === sv.value}
+                      effectiveDate={sv.effectiveDateLabel}
+                    />
+                  ))}
                 </Fieldset>
                 <FormGroup>
                   <Label htmlFor="file-input">
@@ -368,6 +380,7 @@ const OnlineValidator = () => {
           errors={state.errors}
           warnings={state.warnings}
           alerts={state.alerts}
+          declaredVersion={state.declaredVersion}
           maxErrors={MAX_ERRORS}
           locationHeader={locationHeader}
           readError={state.readError}
