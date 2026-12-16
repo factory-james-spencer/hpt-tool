@@ -34,7 +34,7 @@ We follow the [GitHub Flow Workflow](https://guides.github.com/introduction/flow
 
 ### Testing Conventions
 
-We use [ava](https://github.com/avajs/ava) for tests, and any PRs should include tests to verify functionality.
+We use [Vitest](https://vitest.dev/) for unit tests and [Playwright](https://playwright.dev/) for end-to-end tests. PRs should include tests to verify functionality. See [AGENTS.md](AGENTS.md) for test commands.
 
 ### Coding Style and Linters
 
