@@ -4,6 +4,8 @@ Validator tool for CMS Hospital Price Transparency machine-readable files
 
 ## Getting Started
 
+See [AGENTS.md](AGENTS.md) for build, test, and QA commands.
+
 ### Installation
 
 Install and run locally at http://localhost:5173 with
