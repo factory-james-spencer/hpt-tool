@@ -1,7 +1,11 @@
 import React, { useEffect, useRef } from "react"
 import PropTypes from "prop-types"
 import { Grid, Alert, Table } from "@trussworks/react-uswds"
-import { getFileExtension } from "../utils"
+import {
+  CURRENT_SCHEMA_VERSION,
+  compareDeclaredVersion,
+  getFileExtension,
+} from "../utils"
 
 const createDownloadableResult = (
   filename,
@@ -81,6 +85,7 @@ const ValidationResults = ({
   errors,
   warnings,
   alerts,
+  declaredVersion,
   maxErrors,
   locationHeader,
   loading,
@@ -112,6 +117,15 @@ const ValidationResults = ({
   const downloadUrl = window.URL.createObjectURL(blob)
   const downloadName = getResultDownloadName(filename)
   const dataDictionaryUrl = getDataDictionaryUrl(filename, schemaVersion)
+
+  const isJson = getFileExtension(filename) === "json"
+  const versionComparison = compareDeclaredVersion(
+    declaredVersion,
+    schemaVersion
+  )
+  const showVersionMismatch = isJson && versionComparison.mismatch
+  const showCurrentVersionNote =
+    isJson && schemaVersion !== CURRENT_SCHEMA_VERSION
 
   const atMaxErrors = (errors || []).length >= maxErrors
   const atMaxAlerts = (alerts || []).length >= maxErrors
@@ -169,6 +183,34 @@ const ValidationResults = ({
                   Download results as spreadsheet
                 </a>
               }
+              {showVersionMismatch && (
+                <Alert
+                  type="info"
+                  data-testid="version-mismatch-alert"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <span>
+                    This file declares Data Dictionary version{" "}
+                    {versionComparison.declared} but was validated against{" "}
+                    {schemaVersion}.
+                  </span>
+                </Alert>
+              )}
+              {showCurrentVersionNote && (
+                <Alert
+                  type="info"
+                  data-testid="current-version-note"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <span>
+                    Data Dictionary {CURRENT_SCHEMA_VERSION} is the version
+                    currently enforced (effective January 1, 2026, enforced
+                    April 1, 2026).
+                  </span>
+                </Alert>
+              )}
               <h3>Errors</h3>
               <Alert
                 type={valid ? `success` : `error`}
@@ -338,6 +380,7 @@ ValidationResults.propTypes = {
   errors: PropTypes.arrayOf(PropTypes.object),
   warnings: PropTypes.arrayOf(PropTypes.object),
   alerts: PropTypes.arrayOf(PropTypes.object),
+  declaredVersion: PropTypes.string,
   maxErrors: PropTypes.number,
   locationHeader: PropTypes.string,
   loading: PropTypes.bool,
