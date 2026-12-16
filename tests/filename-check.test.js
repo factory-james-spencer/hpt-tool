@@ -42,7 +42,9 @@ describe("filenameCheckCsvRow", () => {
     "keeps the advisory for %s in one CSV field",
     (filename) => {
       const check = checkFilename(filename)
-      const { data, errors } = Papa.parse(filenameCheckCsvRow(check))
+      const { data, errors } = Papa.parse(filenameCheckCsvRow(check), {
+        delimiter: ",",
+      })
       expect(errors).toEqual([])
       expect(data).toEqual([[`File name check: ${check.message}`]])
     }
