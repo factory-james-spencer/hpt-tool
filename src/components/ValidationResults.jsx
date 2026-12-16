@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react"
 import PropTypes from "prop-types"
 import { Grid, Alert, Table } from "@trussworks/react-uswds"
 import { getFileExtension } from "../utils"
+import { filenameCheckCsvRow } from "../filename-check"
 
 const createDownloadableResult = (
   filename,
@@ -15,7 +16,7 @@ const createDownloadableResult = (
 ) => {
   const contents = [
     `Validating file: ${filename}`,
-    ...(filenameCheck ? [`File name check: ${filenameCheck.message}`] : []),
+    ...(filenameCheck ? [filenameCheckCsvRow(filenameCheck)] : []),
     `Using data dictionary version ${schemaVersion}`,
     `Validator run started at ${startTime}`,
     `Validator run completed at ${endTime}`,

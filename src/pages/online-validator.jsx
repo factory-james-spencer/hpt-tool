@@ -380,7 +380,10 @@ const OnlineValidator = () => {
           endTimestamp={state.endTimestamp}
           schemaLabel={state.schemaLabel}
           schemaDateLabel={state.schemaDateLabel}
-          filenameCheck={state.filenameCheck}
+          filenameCheck={
+            state.filenameCheck ||
+            (state.filename ? checkFilename(state.filename) : null)
+          }
         />
       </section>
     </Layout>

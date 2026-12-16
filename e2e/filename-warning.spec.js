@@ -54,3 +54,43 @@ test("downloaded results include the file name check", async ({ page }) => {
   const contents = fs.readFileSync(await download.path(), "utf-8")
   expect(contents).toContain("does not follow the CMS naming convention")
 })
+
+test("restored results without a stored check still show the advisory", async ({
+  page,
+}) => {
+  // Simulates a result saved to session storage before filenameCheck existed.
+  await page.addInitScript(() => {
+    window.sessionStorage.setItem(
+      "cms-hpt-validation-results",
+      JSON.stringify({
+        valid: true,
+        filename: "prices.json",
+        schemaVersion: "v3.0",
+        schemaLabel: "Data Dictionary v3.0",
+        schemaDateLabel: "January 1, 2026 and enforced April 1, 2026",
+        loading: false,
+        didMount: true,
+        readError: false,
+        errors: [],
+        warnings: [],
+        alerts: [],
+        startTimestamp: "start",
+        endTimestamp: "end",
+      })
+    )
+  })
+  await page.goto("/online-validator/")
+  const warning = page.getByTestId("filename-check")
+  await expect(warning).toContainText(
+    "does not follow the CMS naming convention"
+  )
+  await expect(warning).toContainText("prices.json")
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Download results as spreadsheet" }).click(),
+  ])
+  const contents = fs.readFileSync(await download.path(), "utf-8")
+  expect(contents).toContain(
+    '"File name check: File name prices.json does not follow the CMS naming convention.'
+  )
+})
