@@ -4,3 +4,5 @@ node_modules
 .vscode
 test-results/
 playwright-report/
+ci-logs/
+droid-triage.md
