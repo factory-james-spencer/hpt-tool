@@ -1,0 +1,467 @@
+{
+  "repoUrl": "https://github.com/cmsgov/hpt-tool",
+  "report": {
+    "lint_config": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "ESLint configured via eslint.config.mjs; `npm run lint` runs in CI."
+    },
+    "type_check": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Plain JavaScript/JSX; no tsconfig.json or type checker."
+    },
+    "formatter": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Prettier configured in package.json; `npm run prettier` checked in CI."
+    },
+    "pre_commit_hooks": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No husky, lint-staged, lefthook, or pre-commit config."
+    },
+    "strict_typing": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No type checking at all, so no strict mode."
+    },
+    "naming_consistency": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No naming-convention lint rules or documented naming conventions."
+    },
+    "cyclomatic_complexity": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No ESLint complexity rule or complexity analyzer."
+    },
+    "large_file_detection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No file size/line-count checks: no ESLint max-lines, no hooks, no LFS, no CI size gate."
+    },
+    "dead_code_detection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No knip/unimported; eslint-plugin-import installed but no-unused-modules not configured."
+    },
+    "duplicate_code_detection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No jscpd or other duplication detector."
+    },
+    "code_modularization": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Small single-page-app project; module boundaries not meaningful."
+    },
+    "tech_debt_tracking": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No TODO/FIXME scanner, linter rule, or Sonar-style debt tracking configured."
+    },
+    "n_plus_one_detection": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Frontend-only app with no database/ORM."
+    },
+    "build_cmd_doc": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "README documents npm install/npm start only; CONTRIBUTING 'Building the Project' lists npm install. `npm run build` is not documented."
+    },
+    "deps_pinned": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "package-lock.json is committed; CI installs with npm ci."
+    },
+    "vcs_cli_tools": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "gh is installed and authenticated (gh auth status OK)."
+    },
+    "automated_pr_review": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Last 10 PRs have only human reviews (daniel-eckel, shaselton-usds); no bot-generated review comments."
+    },
+    "agentic_development": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "git log shows a commit co-authored by factory-droid[bot] (c13e177, Playwright smoke test). Caveat: it is on the local branch scout/playwright-smoke and not yet on origin/main; merged PRs show no AI authors."
+    },
+    "fast_ci_feedback": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Merged PR checks (CI checks, CodeQL) finish in about 30-90 seconds."
+    },
+    "build_performance_tracking": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Only npm dependency caching in CI; no build timing metrics, build cache, or deliberate build performance monitoring."
+    },
+    "deployment_frequency": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "CI deploys to GitHub Pages on push to main, but pushes happen a few times per month (e.g., Nov 20, Nov 5, Oct 26), not multiple per week; no releases."
+    },
+    "single_command_setup": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "README: `npm install` then `npm start` runs the app at http://localhost:5173."
+    },
+    "feature_flag_infrastructure": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No feature flag platform or custom flag system found."
+    },
+    "release_notes_automation": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No changelog/release-notes tooling; gh release list is empty."
+    },
+    "progressive_rollout": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Not an infra repo; static site deployed to GitHub Pages."
+    },
+    "rollback_automation": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Not an infra repo; static site deployed to GitHub Pages."
+    },
+    "monorepo_tooling": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Single-application repository."
+    },
+    "heavy_dependency_detection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Vite-bundled app with no bundle analyzer, size-limit, or bundle size CI check."
+    },
+    "unused_dependencies_detection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No depcheck, knip, or npm-check configured."
+    },
+    "version_drift_detection": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Single package.json; only one build package."
+    },
+    "release_automation": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "ci.yml deploy job builds and deploys to GitHub Pages automatically on push to main."
+    },
+    "dead_feature_flag_detection": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Prerequisite feature_flag_infrastructure fails."
+    },
+    "unit_tests_exist": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Vitest test at tests/pages/online-validator.test.js. Note: it is a placeholder (expect(true).toBe(true))."
+    },
+    "integration_tests_exist": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "playwright.config.js plus e2e/smoke.spec.js with JSON fixtures (present on the checked-out branch)."
+    },
+    "unit_tests_runnable": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "`npx --no-install vitest list` exited 0 and listed 'pages/online-validator.test.js > sample test' without running tests."
+    },
+    "test_performance_tracking": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No test timing output, test report artifacts, or test analytics."
+    },
+    "flaky_test_detection": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "playwright.config.js sets retries: 1 under CI; no duplicate check names seen in PR rollups."
+    },
+    "test_coverage_thresholds": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No coverage thresholds in vite config or CI."
+    },
+    "test_naming_conventions": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No explicit include/testMatch patterns; CONTRIBUTING references ava though Vitest is used."
+    },
+    "test_isolation": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Vitest runs test files in parallel by default (no --runInBand/singleThread override); jsdom environment."
+    },
+    "interactive_qa_exists": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "README documents npm install/npm start (no auth); Playwright harness (webServer auto-start, fixtures) loads the validator and uploads a file to check results."
+    },
+    "interactive_qa_runnable": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Ran one Playwright scenario: vite started, uploaded v3-sample-valid.json, saw 'No errors found in file' (1 passed, 2.2s)."
+    },
+    "agents_md": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No AGENTS.md at repo root."
+    },
+    "readme": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "README.md exists with install/run instructions."
+    },
+    "automated_doc_generation": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No doc generation tooling (JSDoc, changelog generators, etc.)."
+    },
+    "skills": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No .factory/skills, .claude/skills, or .skills directories."
+    },
+    "documentation_freshness": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "CONTRIBUTING.md modified 2026-11-05 (within 180 days)."
+    },
+    "api_schema_docs": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "No HTTP API; client-side static app."
+    },
+    "service_flow_documented": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No architecture diagrams or service dependency docs."
+    },
+    "agents_md_validation": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Prerequisite agents_md fails; no AGENTS.md validation."
+    },
+    "devcontainer": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No .devcontainer/devcontainer.json."
+    },
+    "env_template": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No .env.example and no env var documentation (app appears to need none, but this is not documented)."
+    },
+    "local_services_setup": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Client-side app with no external service dependencies."
+    },
+    "database_schema": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "No database."
+    },
+    "devcontainer_runnable": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "devcontainer CLI not installed and no devcontainer config."
+    },
+    "structured_logging": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No logging library or dedicated logger module."
+    },
+    "distributed_tracing": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No tracing or request ID propagation."
+    },
+    "metrics_collection": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No metrics/telemetry instrumentation."
+    },
+    "code_quality_metrics": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "CodeQL code-scanning analyses run on every PR and weekly (API not readable without admin; checks visible in statusCheckRollup). No coverage tracking."
+    },
+    "error_tracking_contextualized": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No Sentry, Bugsnag, or Rollbar."
+    },
+    "alerting_configured": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No alerting rules or PagerDuty/OpsGenie integration."
+    },
+    "runbooks_documented": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No runbook/playbook references; SECURITY.md covers vulnerability disclosure only."
+    },
+    "deployment_observability": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No dashboards or deploy notifications referenced."
+    },
+    "health_checks": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Static site on GitHub Pages; no server process to probe."
+    },
+    "circuit_breakers": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "No external service calls; validation runs in the browser."
+    },
+    "profiling_instrumentation": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No profiling or APM instrumentation."
+    },
+    "branch_protection": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "No admin access (permissions.admin=false); branch protection API returns 403. Visible org rulesets cover repo naming/visibility only."
+    },
+    "secret_scanning": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "No admin access (secret-scanning API 403) and no gitleaks/trufflehog/detect-secrets in repo."
+    },
+    "codeowners": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No CODEOWNERS in root, .github/, or docs/."
+    },
+    "automated_security_review": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "GitHub CodeQL default setup runs on PRs, pushes to main, and weekly (Analyze javascript-typescript/actions checks), producing code scanning alerts."
+    },
+    "dependency_update_automation": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": "Dependabot Updates workflow is active and has opened dependency PRs (e.g., #72 ajv, #68 lodash)."
+    },
+    "gitignore_comprehensive": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": ".gitignore covers node_modules, dist, .vscode, .DS_Store but not .env files or .idea."
+    },
+    "dast_scanning": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Static site, not a deployed web service with endpoints."
+    },
+    "pii_handling": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Processes hospital pricing files, not personal data."
+    },
+    "privacy_compliance": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "Files are validated client-side; no end-user personal data collection."
+    },
+    "secrets_management": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No secrets management pattern evident: no secrets.* usage, no .env.example, .env not gitignored."
+    },
+    "log_scrubbing": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No log redaction or sanitization mechanism."
+    },
+    "min_release_age": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No minimum release age policy (no Renovate minimumReleaseAge or documented delay)."
+    },
+    "issue_templates": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Only a single legacy .github/ISSUE_TEMPLATE.md; no .github/ISSUE_TEMPLATE/ directory with bug/feature templates."
+    },
+    "issue_labeling_system": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Only GitHub default labels (bug, enhancement, etc.); no priority or area labels."
+    },
+    "backlog_health": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No open issues to assess; recent closed issues carry no labels."
+    },
+    "pr_templates": {
+      "numerator": 1,
+      "denominator": 1,
+      "rationale": ".github/PULL_REQUEST_TEMPLATE.md has Problem, Solution, Result, and Test Plan sections."
+    },
+    "product_analytics_instrumentation": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No GA4/DAP, Mixpanel, Amplitude, PostHog, or Heap found."
+    },
+    "error_to_insight_pipeline": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No error tracking with issue creation integration."
+    },
+    "custom_ci_follows_the_org_pipeline_convention": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "ci.yml runs on pull_request, uses npm ci, and runs lint and tests as separate steps (JS has no type check). Missing: workflow-level permissions are not read-only (pages: write, id-token: write)."
+    },
+    "custom_observability_configured": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "N/A: static site on GitHub Pages; no running service process."
+    },
+    "custom_service_catalog_entry_present": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "N/A: static site on GitHub Pages, not a running service or catalog-tracked library. No catalog-info.yaml exists."
+    },
+    "custom_service_runbook_present": {
+      "numerator": null,
+      "denominator": 1,
+      "rationale": "N/A: static site on GitHub Pages; no running service deployed."
+    },
+    "custom_standard_repository_layout": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "Has README.md, .gitignore, src/, tests/. Missing: AGENTS.md at root and CODEOWNERS (root, .github/, or docs/)."
+    },
+    "custom_structured_application_logging": {
+      "numerator": 0,
+      "denominator": 1,
+      "rationale": "No logging library or shared logger; app code logs with bare console calls, e.g. src/pages/online-validator.jsx:127 (console.error)."
+    }
+  },
+  "commitHash": "c13e177054e3440770443fde778409fd38b95ca9",
+  "branch": "scout/playwright-smoke",
+  "hasLocalChanges": false,
+  "hasNonRemoteCommits": true,
+  "modelUsed": {
+    "id": "opus-5.5",
+    "reasoningEffort": "low"
+  },
+  "droidVersion": "1.34.0",
+  "reportId": "90363c80-0a41-4548-be34-881793bc7315",
+  "createdAt": 1797382617163,
+  "sourceSessionId": "a518088f-d384-46e1-9b8a-d4c0b221fe95"
+}
